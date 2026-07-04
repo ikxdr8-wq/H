@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ILYA 2552</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Vazirmatn:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --red: #ff0025;
+    --dark: #050505;
+    --blood: #2b0000;
+    --glow: 0 0 25px rgba(255,0,37,0.7);
+}
+* {margin:0;padding:0;box-sizing:border-box;}
+body {
+    background: radial-gradient(circle at center, #0a0a0a, #000);
+    color:#eee;
+    font-family: 'Vazirmatn', sans-serif;
+    overflow-x:hidden;
+}
+/* Fog */
+.fog {
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:url('https://i.imgur.com/8KHKhxv.png');
+    opacity:0.05;
+    animation:fog 120s linear infinite;
+}
+@keyframes fog {
+    from {transform:translate(0,0);}
+    to {transform:translate(-50%,-50%);}
+}
+/* Blood overlay */
+.blood {
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    background:radial-gradient(circle at top, rgba(255,0,0,0.05), transparent 60%);
+}
+/* Header */
+header {
+    text-align:center;
+    padding:100px 20px 40px;
+}
+h1 {
+    font-family:'Cinzel';
+    font-size:70px;
+    letter-spacing:10px;
+    color:var(--red);
+    text-shadow:var(--glow);
+    animation:glitch 2.5s infinite;
+}
+@keyframes glitch {
+    0% {text-shadow:2px 2px var(--red);}
+    50% {text-shadow:-2px 0 var(--red);}
+    100% {text-shadow:2px -2px var(--red);}
+}
+.code {
+    opacity:0.4;
+    letter-spacing:6px;
+    margin-top:10px;
+}
+/* Section */
+.section {
+    max-width:850px;
+    margin:60px auto;
+    padding:30px;
+    background:rgba(20,0,0,0.6);
+    border:1px solid rgba(255,0,0,0.25);
+    box-shadow:var(--glow);
+    backdrop-filter:blur(14px);
+    border-radius:14px;
+    transition:0.4s;
+}
+.section:hover {
+    transform:scale(1.02);
+    box-shadow:0 0 40px rgba(255,0,0,0.5);
+}
+/* Links */
+a {
+    display:block;
+    margin:12px 0;
+    color:#ff4d4d;
+    text-decoration:none;
+    transition:0.3s;
+}
+a:hover {
+    color:white;
+    text-shadow:0 0 12px red;
+}
+/* Form */
+input, textarea {
+    width:100%;
+    margin:10px 0;
+    padding:12px;
+    background:#0d0d0d;
+    border:1px solid #333;
+    color:white;
+    border-radius:6px;
+}
+textarea {height:120px;}
+button {
+    background:black;
+    border:1px solid red;
+    color:red;
+    padding:10px 15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover {
+    background:red;
+    color:black;
+}
+/* Cursor glow */
+.cursor {
+    position:fixed;
+    width:160px;
+    height:160px;
+    background:radial-gradient(circle, rgba(255,0,0,0.2), transparent 70%);
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+}
+/* Fade text */
+.fade {
+    opacity:0;
+    animation:fade 3s forwards;
+}
+.fade:nth-child(2){animation-delay:2s;}
+.fade:nth-child(3){animation-delay:4s;}
+@keyframes fade {to{opacity:0.7;}}
+/* Hidden code box */
+.hidden {
+    text-align:center;
+    margin-top:40px;
+}
+.hidden input {
+    width:200px;
+    text-align:center;
+}
+/* Footer */
+footer {
+    text-align:center;
+    margin:80px 0;
+    opacity:0.3;
+}
+</style>
+</head>
+<body>
+<div class="fog"></div>
+<div class="blood"></div>
+<header>
+    <h1>ILYA</h1>
+    <div class="code">2552</div>
+    <p class="fade">چیزی در تاریکی نفس می‌کشد...</p>
+    <p class="fade">تو نباید اینجا باشی.</p>
+    <p class="fade">اما حالا که هستی... انتخاب کن.</p>
+</header>
+<div class="section">
+    <h3>ارتباط</h3>
+    <a href="https://t.me/ikxdr" target="_blank">تلگرام شخصی</a>
+    <a href="https://t.me/isikxdr" target="_blank">چنل تلگرام</a>
+    <a href="https://instagram.com/ilya_k9" target="_blank">اینستاگرام</a>
+</div>
+<div class="section">
+    <h3>پیام ناشناس</h3>
+    <form onsubmit="sendMessage(event)">
+        <input type="text" id="name" placeholder="نام (اختیاری)">
+        <textarea id="msg" placeholder="پیامت را بنویس..."></textarea>
+        <button type="submit">ارسال</button>
+    </form>
+</div>
+
+<footer>
+    هیچ‌چیز واقعی نیست... حتی تو.
+</footer>
+<div class="cursor" id="cursor"></div>
+<script>
+// cursor
+document.addEventListener("mousemove", e=>{
+let c=document.getElementById("cursor");
+c.style.left=e.clientX+"px";
+c.style.top=e.clientY+"px";
+});
+// telegram
+function sendMessage(e){
+e.preventDefault();
+let text=document.getElementById("msg").value;
+let name=document.getElementById("name").value;
+fetch(`https://api.telegram.org/bot8913186966:AAFdNz6SMf1YIplCRRt02Dm5ularrRjB4IQ/sendMessage`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+chat_id:"8107678531",
+text:`[2552]\nنام: ${name}\n\n${text}`
+})
+}).then(()=>alert("ارسال شد"));
+}
+
+</script>
+</body>
+</html>
